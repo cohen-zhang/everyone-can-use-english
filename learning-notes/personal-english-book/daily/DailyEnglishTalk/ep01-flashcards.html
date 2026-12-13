@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily English Talk EP01 · 交互式闪卡</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --text: #161b26;
+      --muted: #5c667a;
+      --border: #dfe4f0;
+      --accent: #4353ff;
+      --accent-soft: rgba(67, 83, 255, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --shadow: 0 18px 40px rgba(18, 28, 56, 0.10);
+    }
+    body.dark {
+      --bg: #0f131c;
+      --surface: #181f2e;
+      --surface-alt: #20293d;
+      --text: #eef2f8;
+      --muted: #9aa6be;
+      --border: #2a344a;
+      --accent: #7b8cff;
+      --accent-soft: rgba(123, 140, 255, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .app {
+      width: 100%;
+      max-width: 780px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    .sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button:active { transform: scale(0.98); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #22c55e);
+      transition: width 0.25s ease;
+    }
+    .scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .face.back {
+      transform: rotateY(180deg);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .badge.known {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .badge.review {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .front-body {
+      text-align: center;
+      padding: 18px 8px;
+    }
+    .front-q {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .front-hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .back-body {
+      padding: 8px 0;
+    }
+    .back-en-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .back-en {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .ipa {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .back-zh {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .example-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .example-en {
+      font-weight: 600;
+    }
+    .example-zh {
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .shortcuts {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .list-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+    .list-panel.open { display: block; }
+    .list-item {
+      display: grid;
+      grid-template-columns: 44px 92px 1fr 1fr;
+      gap: 10px;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      align-items: center;
+      cursor: pointer;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: var(--surface-alt); }
+    @media (max-width: 640px) {
+      .controls { grid-template-columns: repeat(2, 1fr); }
+      .face { padding: 18px; }
+      .front-q { font-size: 1.18rem; }
+      .back-en { font-size: 1.25rem; }
+      .list-item { grid-template-columns: 36px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Daily English Talk EP01 · 交互式闪卡</h1>
+        <p class="sub">My Daily Routine in English (Los Angeles) · 共 32 张（日常表达 / 语法结构 / 亲子口语）</p>
+      </div>
+      <div class="top-actions">
+        <button id="toggleListBtn" type="button">列表总览</button>
+        <button id="themeBtn" type="button">深浅色</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="chips" id="catChips">
+        <button class="chip active" data-cat="全部" type="button">全部 (32)</button>
+        <button class="chip" data-cat="日常表达" type="button">日常表达 (12)</button>
+        <button class="chip" data-cat="语法结构" type="button">语法结构 (8)</button>
+        <button class="chip" data-cat="亲子口语" type="button">亲子口语 (12)</button>
+      </div>
+      <div class="chips">
+        <button class="chip" id="onlyUnknownBtn" type="button">仅看未掌握</button>
+        <button class="chip" id="shuffleBtn" type="button">随机打乱</button>
+        <button class="chip" id="resetBtn" type="button">重置进度</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="counterText">第 1 / 32 张</span>
+        <span id="masteryText">已掌握 0 / 32 (0%)</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <div class="scene">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="card-top">
+            <span class="badge" id="frontCat">日常表达</span>
+            <span id="frontStatus"></span>
+          </div>
+          <div class="front-body">
+            <div class="front-q" id="frontQ"></div>
+            <div class="front-hint" id="frontHint"></div>
+          </div>
+          <div class="card-foot">
+            <span id="cardIdFront">#01</span>
+            <span>点击卡片或按 Space 翻面</span>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="card-top">
+            <span class="badge" id="backCat">日常表达</span>
+            <button id="speakBtn" type="button" title="朗读英文 (快捷键 R)">🔊 朗读</button>
+          </div>
+          <div class="back-body">
+            <div class="back-en-row">
+              <span class="back-en" id="backEn"></span>
+              <span class="ipa" id="backIpa"></span>
+            </div>
+            <div class="back-zh" id="backZh"></div>
+            <div class="example-box">
+              <div class="example-en" id="backExEn"></div>
+              <div class="example-zh" id="backExZh"></div>
+            </div>
+            <div class="note" id="backNote"></div>
+          </div>
+          <div class="card-foot">
+            <span id="cardIdBack">#01</span>
+            <span>点击卡片翻回正面</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" type="button">← 上一张</button>
+      <button id="againBtn" class="btn-warn" type="button">1 · 需巩固</button>
+      <button id="knowBtn" class="btn-ok" type="button">2 · 已掌握</button>
+      <button id="nextBtn" class="btn-primary" type="button">下一张 →</button>
+    </div>
+
+    <div class="shortcuts">
+      快捷键：<code>Space</code> 翻面 · <code>← / →</code> 切卡 · <code>1</code> 需巩固 · <code>2</code> 已掌握 · <code>R</code> 朗读英文
+    </div>
+
+    <div class="list-panel" id="listPanel"></div>
+  </div>
+
+  <script>
+    const ALL_CARDS = [{"id": 1, "category": "日常表达", "tag": "daily-expression", "front": "醒来、睁眼结束睡眠（区别于起床下床）", "hint": "动词短语 · 2 个词", "en": "wake up", "ipa": "/weɪk ʌp/", "zh": "醒来；睡醒", "example_en": "I wake up at 6:30 in the morning.", "example_zh": "我早上六点半醒来。", "note": "原片 1:57 / 8:11；wake up 指睁眼醒来，get up 才指离开床起身。"}, {"id": 2, "category": "日常表达", "tag": "daily-expression", "front": "习惯早起、早上精力特别充沛的人", "hint": "名词词组 · m_____ p_____", "en": "morning person", "ipa": "/ˈmɔːrnɪŋ ˈpɜːrsən/", "zh": "早起型人；晨型人", "example_en": "I am a morning person. I love the quiet city.", "example_zh": "我是个早起型人，喜欢清晨安静的城市。", "note": "原片 2:06；反义词是 night owl（夜猫子）。"}, {"id": 3, "category": "日常表达", "tag": "daily-expression", "front": "去健身房锻炼身体（注意别按字面译成“出去工作”）", "hint": "动词短语 · w___ o__", "en": "work out", "ipa": "/wɜːrk aʊt/", "zh": "健身；锻炼", "example_en": "I work out for about 45 minutes almost every morning.", "example_zh": "我几乎每天早上锻炼 45 分钟左右。", "note": "原片 2:51；跑步机是 treadmill /ˈtredmɪl/，举铁是 lift weights。"}, {"id": 4, "category": "日常表达", "tag": "daily-expression", "front": "穿好衣服（注意尾音不拖成两个音节）", "hint": "动词短语 · g__ d______", "en": "get dressed", "ipa": "/ɡet drest/", "zh": "穿衣服；穿戴整齐", "example_en": "I take a shower, and I get dressed in ten minutes.", "example_zh": "我洗个澡，十分钟内穿好衣服。", "note": "原片 3:21 / 9:00；dressed 读 /drest/。Tom 曾赶时间穿成一黑一棕两只鞋。"}, {"id": 5, "category": "日常表达", "tag": "daily-expression", "front": "西式早餐常见的「滑炒蛋 / 炒散蛋」", "hint": "名词短语 · s________ e___", "en": "scrambled eggs", "ipa": "/ˈskræmbəld eɡz/", "zh": "炒散蛋；西式炒蛋", "example_en": "I have scrambled eggs, some toast, and orange juice.", "example_zh": "我吃炒蛋、几片吐司，再喝点橙汁。", "note": "原片 3:29；煎荷包蛋是 fried eggs，水煮蛋是 boiled eggs。"}, {"id": 6, "category": "日常表达", "tag": "daily-expression", "front": "比喻一陷进去刷就出不来、极其吞噬时间的事物（如手机）", "hint": "比喻词组 · b____ h___", "en": "black hole", "ipa": "/blæk hoʊl/", "zh": "黑洞（时间黑洞）", "example_en": "The phone is a black hole in the morning. You go in and you do not come out.", "example_zh": "早上的手机就是个黑洞，点进去就出不来了。", "note": "原片 4:08；搭配动词 start scrolling（开始不停划屏幕）。"}, {"id": 7, "category": "日常表达", "tag": "daily-expression", "front": "“真不是开玩笑的 / 非常严重夸张”（如形容洛杉矶堵车）", "hint": "口语习语 · n_ j___", "en": "no joke", "ipa": "/noʊ dʒoʊk/", "zh": "不是开玩笑的；相当厉害/严重", "example_en": "The traffic in LA is no joke.", "example_zh": "洛杉矶的交通真不是闹着玩的。", "note": "原片 4:37；后面还接了一句地道吐槽：It is a full-time job just sitting in your car."}, {"id": 8, "category": "日常表达", "tag": "daily-expression", "front": "上下班（或上学）往返通勤", "hint": "动词/名词 · c______（重音在第二音节）", "en": "commute", "ipa": "/kəˈmjuːt/", "zh": "v./n. 通勤；上下班路程", "example_en": "My commute takes 45 minutes. She commutes by car every day.", "example_zh": "我通勤要 45 分钟。她每天开车上班。", "note": "原片 4:59 / 10:56；常见搭配 commute by bus / car / subway，commute time 通勤时间。"}, {"id": 9, "category": "日常表达", "tag": "daily-expression", "front": "工作学习中途暂停休息一会儿（别漏中间的冠词 a）", "hint": "动词短语 · t___ _ b____", "en": "take a break", "ipa": "/teɪk ə breɪk/", "zh": "休息一下；喘口气", "example_en": "Short breaks help your brain. Please take a break every two hours.", "example_zh": "短休对大脑有帮助，每两小时休息一下吧。", "note": "原片 11:47；连续不停工作可用 nonstop /ˌnɑːnˈstɑːp/。"}, {"id": 10, "category": "日常表达", "tag": "daily-expression", "front": "出门办琐事（取快递、买菜、去银行、跑药店等）", "hint": "动词短语 · r__ e______", "en": "run errands", "ipa": "/rʌn ˈerəndz/", "zh": "出门办杂事；跑腿", "example_en": "I run errands after work, like picking up a package.", "example_zh": "我下班后去办点杂事，比如取个快递。", "note": "原片 12:25；errand 常以复数 errands 出现。"}, {"id": 11, "category": "日常表达", "tag": "daily-expression", "front": "忙完一整天后彻底放松下来、卸下压力", "hint": "动词 · u_____（原意“解开缠绕”）", "en": "unwind", "ipa": "/ʌnˈwaɪnd/", "zh": "v. 放松；卸下疲惫", "example_en": "I unwind by watching TV, and my neighbor unwinds by walking at sunset.", "example_zh": "我靠看电视放松，我邻居靠日落散步放松。", "note": "原片 13:52 / 14:10；比单纯说 relax 更有“从紧绷中松弛下来”的画面感。"}, {"id": 12, "category": "日常表达", "tag": "daily-expression", "front": "坚持既定作息、按规律不中断", "hint": "动词短语 · s____ t_ _ r______", "en": "stick to a routine", "ipa": "/stɪk tuː ə ruːˈtiːn/", "zh": "坚持作息规律", "example_en": "Start small and try to stick to your routine every day.", "example_zh": "从小事开始，努力每天坚持自己的作息。", "note": "原片 15:56；stick 的过去式是 stuck（I stuck to it for two days）。"}, {"id": 13, "category": "语法结构", "tag": "grammar", "front": "【语法纠错】表达“他每天六点半醒来”，改错：He wake up at 6:30.", "hint": "一般现在时 · 第三人称单数", "en": "He wakes up at 6:30.", "ipa": "/hiː weɪks ʌp æt sɪks ˈθɜːrti/", "zh": "他六点半醒来。（主语为 he/she/it 时，一般现在时动词必须加 -s）", "example_en": "She makes coffee every morning, and he wakes up early.", "example_zh": "她每天早上煮咖啡，他每天早起。", "note": "原片 6:39–7:35；这是中式英语最常漏掉的 -s。"}, {"id": 14, "category": "语法结构", "tag": "grammar", "front": "【语法】一般现在时第三人称单数否定句：“他不吃早饭。”", "hint": "助动词 does not + 动词____？", "en": "He does not eat breakfast.", "ipa": "/hiː dʌz nɑːt iːt ˈbrekfəst/", "zh": "他不吃早饭。（用了 does not，后面动词必须还原为原形）", "example_en": "She does not drink coffee, and I do not eat meat.", "example_zh": "她不喝咖啡，我不吃肉。", "note": "原片 7:35；切忌写成 He doesn't eats。"}, {"id": 15, "category": "语法结构", "tag": "grammar", "front": "【介词区分】表达“九点一刻前坐在书桌前（不晚于某个时刻）”用哪个介词？", "hint": "I sit at my desk __ 9:15.", "en": "by + 截止时刻（by 9:15）", "ipa": "/baɪ naɪn fɪfˈtiːn/", "zh": "不晚于……；在……之前已经", "example_en": "On work-from-home days, I sit at my desk by 9:15.", "example_zh": "居家办公的日子里，我会在 9:15 前坐到书桌前。", "note": "原片 4:22 / 15:21；at 6:30 指整点时刻，around noon 指大约，by 10:30 指最晚截止时间。"}, {"id": 16, "category": "语法结构", "tag": "grammar", "front": "【介词搭配】“在工作日”和“在周末”前面用 in 还是 on？", "hint": "__ weekdays / __ weekends", "en": "on weekdays / on weekends", "ipa": "/ɑːn ˈwiːkdeɪz/ · /ɑːn ˈwiːkendz/", "zh": "在工作日 / 在周末（美式常用 on）", "example_en": "I wake up early on weekdays, and I run errands on weekends.", "example_zh": "我工作日早起，周末办杂事。", "note": "原片 8:26 / 13:22；早中晚时段用 in the morning，具体某天/某类天用 on。"}, {"id": 17, "category": "语法结构", "tag": "grammar", "front": "【核心句型】表达“我通过看电视来放松”：I unwind ___.", "hint": "介词 by + 动名词（V-ing）", "en": "I unwind by watching TV.", "ipa": "/aɪ ʌnˈwaɪnd baɪ ˈwɑːtʃɪŋ ˌtiːˈviː/", "zh": "我通过看电视来放松。", "example_en": "You can practice English by listening to podcasts in the car.", "example_zh": "你可以通过在车里听播客来练英语。", "note": "原片 14:20 / 18:00；by + V-ing 是口语解释方法/手段的万能句型。"}, {"id": 18, "category": "语法结构", "tag": "grammar", "front": "【高频句型】“没有咖啡，我简直没法开启我的一天。”", "hint": "I cannot start my day w______ coffee.", "en": "I cannot start my day without coffee.", "ipa": "/aɪ ˈkænɑːt stɑːrt maɪ deɪ wɪˈðaʊt ˈkɔːfi/", "zh": "没有咖啡我就没法开启这一天。", "example_en": "I cannot fall asleep without reading a few pages.", "example_zh": "不读几页书我就睡不着。", "note": "原片 2:32；without 后可接名词或 V-ing。"}, {"id": 19, "category": "语法结构", "tag": "grammar", "front": "【对比过去】“我以前总是睡得特别晚（但现在改了）。”", "hint": "I u___ t_ go to bed so late.", "en": "used to + 动词原形", "ipa": "/juːst tuː/", "zh": "过去常常……（现在不再这样）", "example_en": "I used to never take breaks when I worked.", "example_zh": "我以前工作时从来不休息。", "note": "原片 12:00 / 15:12；used to 后面接动词原形，常用于对比生活习惯的改变。"}, {"id": 20, "category": "语法结构", "tag": "grammar", "front": "【口语表达】“你让我觉得自己好懒啊！”（使役结构）", "hint": "You m___ me f___ so lazy.", "en": "make + 宾语 + feel + 形容词", "ipa": "/meɪk ... fiːl/", "zh": "让某人感到……", "example_en": "Tom, you make me feel so lazy!", "example_zh": "Tom，你让我觉得自己好懒！", "note": "原片 3:00；make 后面接动词原形（不加 to）。"}, {"id": 21, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 起床叫早】“该起床啦，Celine！太阳晒屁股咯。”", "hint": "wake up + 叫早经典习语", "en": "Time to wake up, Celine! Rise and shine.", "ipa": "/taɪm tuː weɪk ʌp | raɪz ænd ʃaɪn/", "zh": "该起床啦，Celine！太阳晒屁股咯。", "example_en": "Daddy is a morning person, and you are getting better too!", "example_zh": "爸爸是早起星人，你也起得越来越利索啦！", "note": "亲子场景 · 起床叫早；可接问句 Did you wake up on your own?"}, {"id": 22, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 早晚洗漱】“去洗手间，洗洗脸，刷刷牙。”", "hint": "3 个连续动作指令", "en": "Go to the bathroom, wash your face, and brush your teeth.", "ipa": "/ɡoʊ tuː ðə ˈbæθruːm | wɑːʃ jʊr feɪs | ænd brʌʃ jʊr tiːθ/", "zh": "去洗手间，洗洗脸，刷刷牙。", "example_en": "Good routine! Wash your face first, then brush your teeth.", "example_zh": "好习惯！先洗脸，再刷牙。", "note": "原片 2:20 / 6:02 原句直改亲子版，早晚都能用。"}, {"id": 23, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 穿衣出门】“我们十分钟内穿好衣服。先检查一下鞋子！”", "hint": "get dressed + check...", "en": "Let's get dressed in ten minutes. Check your shoes first!", "ipa": "/lets ɡet drest ɪn ten ˈmɪnɪts/", "zh": "我们十分钟内穿好衣服。先检查一下鞋子！", "example_en": "No mismatched shoes today—we are not running late!", "example_zh": "今天可别穿成两只不一样的鞋——咱们时间来得及！", "note": "结合原片 9:20 Tom 穿错两只鞋开会的趣事，逗娃检查穿戴很好用。"}, {"id": 24, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 问早餐】“早饭想吃什么——炒蛋，还是酸奶拌水果？”", "hint": "What do you want for breakfast...?", "en": "What do you want for breakfast—scrambled eggs or yogurt with fruit?", "ipa": "/wʌt duː juː wɑːnt fɔːr ˈbrekfəst/", "zh": "早饭想吃什么——炒蛋，还是酸奶拌水果？", "example_en": "Eat your breakfast first before anything else.", "example_zh": "先把早饭吃了，其他事情放一边。", "note": "用“二选一”问句让不多/Celine 更快做决定。"}, {"id": 25, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 屏幕管理】“手机就像个黑洞。快把它放下，不然我们要迟到了！”", "hint": "black hole + run late", "en": "The phone is a black hole. Put it down before we run late!", "ipa": "/ðə foʊn ɪz ə blæk hoʊl/", "zh": "手机就像个黑洞。快把它放下，不然我们要迟到了！", "example_en": "Homework and routine first, then a little screen time.", "example_zh": "先完成作业和日常作息，再看一会儿屏幕。", "note": "比生硬说 Don't play with the phone 更有画面感、更容易笑着接受。"}, {"id": 26, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 护眼提醒】“别滑屏幕啦。不如看看窗外的天空。”", "hint": "Stop scrolling... Look outside...", "en": "Stop scrolling now. Look outside at the sky instead.", "ipa": "/stɑːp ˈskroʊlɪŋ naʊ/", "zh": "别滑屏幕啦。不如看看窗外的天空。", "example_en": "Let's sit by the window and look outside for a minute.", "example_zh": "咱们坐到窗边看看外面，休息一分钟。", "note": "源自 Lily 早上坐窗边看蓝天的安静画面。"}, {"id": 27, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 上学路上】“咱们上学路上听一会儿英文播客吧。”", "hint": "listen to... on our way to...", "en": "Let's listen to an English podcast on our way to school.", "ipa": "/lets ˈlɪsən tuː ən ˈɪŋɡlɪʃ ˈpɑːdkæst/", "zh": "咱们上学路上听一会儿英文播客吧。", "example_en": "We can learn English in the car, on the bus, or on the e-bike!", "example_zh": "我们在车上、公交上或骑电动车时都能学英语！", "note": "把通勤时间变成磨耳朵时间（Use your commute time）。"}, {"id": 28, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 课间休息】“你一直学个不停了。去休息十分钟吧！”", "hint": "studying nonstop + take a ... break", "en": "You have been studying nonstop. Go take a ten-minute break!", "ipa": "/juː hæv bɪn ˈstʌdiɪŋ ˌnɑːnˈstɑːp/", "zh": "你一直学个不停了。去休息十分钟吧！", "example_en": "Short breaks help your brain come back more focused.", "example_zh": "短休能让大脑恢复，回来更专心。", "note": "注意复合形容词 ten-minute 中的 minute 用单数。"}, {"id": 29, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 放学跑腿】“放学后我们顺路办点小事，去拿个快递。”", "hint": "run some errands + pick up a package", "en": "After school, let's run some errands and pick up a package.", "ipa": "/ˈæftər skuːl lets rʌn sʌm ˈerəndz/", "zh": "放学后我们顺路办点小事，去拿个快递。", "example_en": "Then we can stop by the supermarket on our way home.", "example_zh": "然后回家路上顺便去趟超市。", "note": "pick up a package 是高频家庭日常用语。"}, {"id": 30, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 日常运动】“走到公园也算锻炼身体！”", "hint": "count as exercise", "en": "Walking to the park counts as exercise too!", "ipa": "/ˈwɔːkɪŋ tuː ðə pɑːrk kaʊnts æz ˈeksərsaɪz tuː/", "zh": "走到公园也算锻炼身体！", "example_en": "That counts! Every step is good for your body.", "example_zh": "那也算数！每一步都对身体好。", "note": "来自 Tom 安慰 Lily 的那句 That counts!（那也算！）。"}, {"id": 31, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 睡前放松】“睡前想怎么放松一下——看书还是听故事？”", "hint": "unwind before bed", "en": "How do you want to unwind before bed—read a book or listen to a story?", "ipa": "/haʊ duː juː wɑːnt tuː ʌnˈwaɪnd bɪˈfɔːr bed/", "zh": "睡前想怎么放松一下——看书还是听故事？", "example_en": "By 9:30, put on your pajamas and get into bed.", "example_zh": "九点半前换好睡衣、钻进被窝。", "note": "给孩子睡前自主选择感，同时守住睡觉时间边界。"}, {"id": 32, "category": "亲子口语", "tag": "parenting", "front": "【亲子 · 养成习惯】“从小事开始，每天坚持好习惯！”", "hint": "Start small + stick to...", "en": "Start small and stick to your routine every day!", "ipa": "/stɑːrt smɔːl ænd stɪk tuː jʊr ruːˈtiːn ˈevri deɪ/", "zh": "从小事开始，每天坚持好习惯！", "example_en": "Let's aim for enough sleep so we have energy tomorrow.", "example_zh": "咱们争取睡饱一点，明天才更有精神。", "note": "原片 16:39 核心金句，适合每天复盘时当鼓励语。"}];
+    const STORAGE_KEY = "det_ep01_flashcards_v1";
+
+    let state = {
+      cat: "全部",
+      onlyUnknown: false,
+      order: ALL_CARDS.map(c => c.id),
+      idx: 0,
+      flipped: false,
+      progress: JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
+    };
+
+    const el = id => document.getElementById(id);
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+    }
+
+    function filteredCards() {
+      const byId = new Map(ALL_CARDS.map(c => [c.id, c]));
+      return state.order
+        .map(id => byId.get(id))
+        .filter(c => state.cat === "全部" || c.category === state.cat)
+        .filter(c => !state.onlyUnknown || state.progress[c.id] !== "known");
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function render() {
+      const list = filteredCards();
+      const knownCount = ALL_CARDS.filter(c => state.progress[c.id] === "known").length;
+      const pct = Math.round((knownCount / ALL_CARDS.length) * 100);
+      el("masteryText").textContent = `已掌握 ${knownCount} / ${ALL_CARDS.length} (${pct}%)`;
+      el("barFill").style.width = `${pct}%`;
+
+      if (list.length === 0) {
+        el("counterText").textContent = "0 / 0";
+        el("frontQ").textContent = "当前筛选下已全部掌握 🎉";
+        el("frontHint").textContent = "点击“仅看未掌握”取消筛选，或切换分类继续练习。";
+        el("frontCat").textContent = state.cat;
+        el("frontStatus").textContent = "";
+        el("card").classList.remove("flipped");
+        return;
+      }
+
+      if (state.idx >= list.length) state.idx = 0;
+      if (state.idx < 0) state.idx = list.length - 1;
+
+      const c = list[state.idx];
+      const st = state.progress[c.id];
+      el("counterText").textContent = `第 ${state.idx + 1} / ${list.length} 张`;
+      el("frontCat").textContent = c.category;
+      el("backCat").textContent = c.category;
+      el("frontStatus").innerHTML = st === "known"
+        ? '<span class="badge known">已掌握</span>'
+        : st === "review"
+        ? '<span class="badge review">需巩固</span>'
+        : "";
+      el("frontQ").textContent = c.front;
+      el("frontHint").textContent = c.hint;
+      el("backEn").textContent = c.en;
+      el("backIpa").textContent = c.ipa;
+      el("backZh").textContent = c.zh;
+      el("backExEn").textContent = c.example_en;
+      el("backExZh").textContent = c.example_zh;
+      el("backNote").textContent = c.note;
+      const idStr = `#${String(c.id).padStart(2, "0")}`;
+      el("cardIdFront").textContent = idStr;
+      el("cardIdBack").textContent = idStr;
+      el("card").classList.toggle("flipped", state.flipped);
+      renderList(list);
+    }
+
+    function renderList(list) {
+      const panel = el("listPanel");
+      if (!panel.classList.contains("open")) return;
+      panel.innerHTML = list.map((c, i) => `
+        <div class="list-item" data-index="${i}">
+          <span>#${String(c.id).padStart(2, "0")}</span>
+          <span class="badge">${c.category}</span>
+          <strong>${c.en}</strong>
+          <span>${c.zh}</span>
+        </div>
+      `).join("");
+      panel.querySelectorAll(".list-item").forEach(row => {
+        row.addEventListener("click", () => {
+          state.idx = Number(row.dataset.index);
+          state.flipped = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    el("card").addEventListener("click", e => {
+      if (e.target.closest("#speakBtn")) return;
+      state.flipped = !state.flipped;
+      el("card").classList.toggle("flipped", state.flipped);
+    });
+
+    el("speakBtn").addEventListener("click", e => {
+      e.stopPropagation();
+      const list = filteredCards();
+      if (!list.length) return;
+      const c = list[state.idx];
+      speak(`${c.en}. ${c.example_en}`);
+    });
+
+    el("prevBtn").addEventListener("click", () => {
+      state.idx -= 1;
+      state.flipped = false;
+      render();
+    });
+
+    el("nextBtn").addEventListener("click", () => {
+      state.idx += 1;
+      state.flipped = false;
+      render();
+    });
+
+    function mark(status) {
+      const list = filteredCards();
+      if (!list.length) return;
+      const c = list[state.idx];
+      state.progress[c.id] = status;
+      saveProgress();
+      state.flipped = false;
+      if (!(state.onlyUnknown && status === "known")) {
+        state.idx += 1;
+      }
+      render();
+    }
+
+    el("againBtn").addEventListener("click", () => mark("review"));
+    el("knowBtn").addEventListener("click", () => mark("known"));
+
+    el("catChips").querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        el("catChips").querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.cat = btn.dataset.cat;
+        state.idx = 0;
+        state.flipped = false;
+        render();
+      });
+    });
+
+    el("onlyUnknownBtn").addEventListener("click", () => {
+      state.onlyUnknown = !state.onlyUnknown;
+      el("onlyUnknownBtn").classList.toggle("active", state.onlyUnknown);
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    el("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    el("resetBtn").addEventListener("click", () => {
+      state.progress = {};
+      saveProgress();
+      state.order = ALL_CARDS.map(c => c.id);
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    el("toggleListBtn").addEventListener("click", () => {
+      el("listPanel").classList.toggle("open");
+      render();
+    });
+
+    el("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.flipped = !state.flipped;
+        el("card").classList.toggle("flipped", state.flipped);
+      } else if (e.code === "ArrowRight") {
+        el("nextBtn").click();
+      } else if (e.code === "ArrowLeft") {
+        el("prevBtn").click();
+      } else if (e.key === "1") {
+        el("againBtn").click();
+      } else if (e.key === "2") {
+        el("knowBtn").click();
+      } else if (e.key.toLowerCase() === "r") {
+        el("speakBtn").click();
+      }
+    });
+
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.body.classList.add("dark");
+    }
+    render();
+  </script>
+</body>
+</html>
