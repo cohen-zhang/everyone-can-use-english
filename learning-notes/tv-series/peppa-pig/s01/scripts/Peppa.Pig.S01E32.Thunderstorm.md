@@ -185,7 +185,6 @@ SpIish, splash, spiosh, spiish!
 | Word | IPA (GA) | 简中 | 本集里的话 | 示例句 | 标签 |
 | --- | --- | --- | --- | --- | --- |
 | **picnic** | /ˈpɪknɪk/ | 野餐 | *having a picnic* | *Let's have a picnic.* — 我们去野餐吧。 | 亲子、本季已见 |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | *Mr. Dinosaur* | *This toy is a dinosaur.* — 这个玩具是恐龙。 | 亲子、本季已见 |
 | **strange** | /streɪndʒ/ | 奇怪的 | *that strange noise* | *I heard a strange noise.* — 我听见一个奇怪的声音。 | 亲子、本季已见 |
 
 ### 雷雨

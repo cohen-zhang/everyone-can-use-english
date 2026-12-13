@@ -105,8 +105,6 @@ Grandma is at home. (Dingdong, the doorbell rings.) But who is it visit her?** *
 | --- | --- | --- | --- |
 | **gazelle** | /gəˈzɛl/ | 羚羊（瞪羚一类） | 低频 |
 | **scarier** | /ˈskɛriər/ | 更吓人 | 低频 |
-| **George** | /ʤɔrʤ/ | 乔治（角色名） | 低频 |
-| **Peppa** | /ˈpɛpə/ | 佩奇（角色名） | 低频 |
 | **photos** | /ˈfoʊˌtoʊz/ | 照片（复数） | 低频 |
 | **gonna** | /ˈgɑnə/ | 将要（口语，= going to） | 低频 |
 

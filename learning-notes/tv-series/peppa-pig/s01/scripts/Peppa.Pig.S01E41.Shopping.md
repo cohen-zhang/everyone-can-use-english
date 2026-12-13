@@ -230,7 +230,6 @@ I'm going to have a party!
 
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **piggy** | /ˈpɪgi/ | 小猪（昵称） | 低频 |
 | **melon** | /ˈmɛlən/ | 瓜；甜瓜 | 低频 |
 | **hurray** | /həˈreɪ/ | 好哇；万岁（读 /həˈreɪ/，勿读成 /ˈhʌreɪ/） | 低频 |

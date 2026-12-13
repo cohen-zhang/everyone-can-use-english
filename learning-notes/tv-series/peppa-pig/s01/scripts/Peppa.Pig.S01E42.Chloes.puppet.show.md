@@ -238,10 +238,8 @@ and one and two
 
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **every way** | /ˈɛvəri weɪ/ | 各方面 | 低频 |
 | **snore** | /snɔr/ | 打鼾 | 低频 |
-| **Chloe's** | /kloʊiz/ | 克洛伊的（所有格） | 低频 |
 | **puppet** | /ˈpəpɪt/ | 木偶 | 低频 |
 
 ## 亲子问句 · Questions you can ask

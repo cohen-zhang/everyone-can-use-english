@@ -4,6 +4,7 @@
 
 **相关：** [[learning-notes/parenting-english/communication-patterns/parenting-question-bank-by-category|亲子问句分类清单 · 时态框架]]。下面 **亲子问句**、**时态**、**don't like / enough**、**亲子讲解** 是这一集的跟读版。
 **相关：** 讲解套式见 [[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e01-getting-up-notes|Jeff E01 · 讲解用语]]、[[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e02-cleaning-up-notes|Jeff E02 · 讲解用语]]。
+**相关：** 本集 *too full to eat any more* 是 **too ... to**，同一句式的汇总与十集对照见 [[Peppa.Pig.S01E51.Daddys.Movie.Camera|S51 · too ... to]]。
 **相关：** *don't like* 见 [[learning-notes/parenting-english/shanghai-english-textbook/units/grade-3-v1/u05-what-do-we-eat|三上 U5 · 吃什么]]。
 
 **角色缩写：** P = Peppa · G = George · MP = Mummy Pig · DP = Daddy Pig · GNP = Granny Pig · GPP = Grandpa Pig
@@ -136,12 +137,7 @@ GPP: My word! George has got his appetite back.
 
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
-| **George** | /ʤɔrʤ/ | 乔治（角色名） | 低频 |
-| **Peppa** | /ˈpɛpə/ | 佩奇（角色名） | 低频 |
 | **tuck in** | /tək ɪn/ | 开动吧；尽情吃（开餐用语） | 低频 |
-| **Grandpa Pig** | /ˈgrændˌpɑ pɪg/ | 猪爷爷（角色） | 低频 |
-| **Granny Pig** | /ˈgræni pɪg/ | 猪奶奶（角色） | 低频 |
 
 ## 亲子问句 · Questions you can ask
 

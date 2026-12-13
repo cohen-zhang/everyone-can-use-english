@@ -233,7 +233,6 @@ Peppa pig.
 | --- | --- | --- | --- |
 | **bookshelf** | /ˈbʊkˌʃɛlf/ | 书架 | 低频 |
 | **triceratops** | /ˌtraɪˈsɛrəˌtɔps/ | 三角龙 | 低频、拼写 |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **brontosaurus** | /ˌbrɔnəˈsɔrəs/ | 雷龙（蜥脚类恐龙） | 低频、拼写 |
 | **tyrannosaurus** | /tɪrænəˈsɔrəs/ | 霸王龙 | 低频、拼写 |
 | **untidy** | /ənˈtaɪdi/ | 不整洁（*un-* = not，反义 **tidy**；详见 亲子讲解） | 低频 |

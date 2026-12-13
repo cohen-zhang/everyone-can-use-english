@@ -1,6 +1,6 @@
 **S1-51 Daddy's Movie Camera**
 
-**相关：** [[learning-notes/parenting-english/communication-patterns/parenting-question-bank-by-category|亲子问句分类清单 · 时态框架]]。下面 **亲子问句**、**时态**、**亲子讲解** 是这一集的跟读版。  
+**相关：** [[learning-notes/parenting-english/communication-patterns/parenting-question-bank-by-category|亲子问句分类清单 · 时态框架]]。下面 **亲子问句**、**时态**、**too ... to**、**亲子讲解** 是这一集的跟读版。  
 **相关：** 讲解套式见 [[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e01-getting-up-notes|Jeff E01 · 讲解用语]]、[[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e02-cleaning-up-notes|Jeff E02 · 讲解用语]]。
 **相关：** *in the kitchen* 见 [[learning-notes/parenting-english/shanghai-english-textbook/units/grade-4-v1/u01-where-do-people-live|四上 U1 · 人们住在哪里]]。
 
@@ -196,10 +196,12 @@ And this is the real Daddy Pig.
 
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **parcel** | /ˈpɑrsəl/ | 包裹 | 低频 |
 | **frighten** | /ˈfraɪtən/ | 使害怕；吓到 | 低频 |
-| **daddy's** | /ˈdædiz/ | 爸爸的（所有格） | 低频 |
+| **inside** | /ɪnˈsaɪd/ | 里面（*guess what's inside*） | 低频 |
+| **close** | /kloʊs/ | （猜得）很接近。动词「关」读 /kloʊz/ | 多义、易读错 |
+| **switch on** | /swɪtʃ ɑn/ | 打开（电器）；也说 *turn on* | 词组 |
+| **even** | /ˈivən/ | 连……都（*even I need to…*），用来加强语气 | 低频、搭配 |
 
 ## 亲子问句 · Questions you can ask
 
@@ -242,6 +244,47 @@ And this is the real Daddy Pig.
 - **No peeking.** — 不许偷看。
 - **Don't be frightened.** — 别害怕。
 - **Let's see George's movie first.** — 我们先看 George 的片子。
+
+## 特色 · too ... to（太……所以做不了）
+
+这一集有两句 **too ... to**，意思都不是「太……去」，而是「**太……，所以做不了**」。George 说包裹里是恐龙，爸爸说盒子 **far too small to** have a dinosaur inside；Peppa 要先用相机，爸爸说 **a bit too difficult for children to use**。每一行先跟本集原句，再换一句家里的话。
+
+| 句式 | 本集原句 | 家里可替换 |
+| --- | --- | --- |
+| **too + 形容词 + to do** 太……做不了 | *The parcel is far too small to have a dinosaur inside.* | *This box is too small to hold all your toys.* — 这个盒子太小，装不下你所有玩具。 |
+| **far too** 远远太…… | *far too small* | *That bag is far too heavy to carry.* — 那个包太重，根本拿不动。 |
+| **a bit too** 有点太…… | *a bit too difficult* | *This book is a bit too hard to read alone.* — 这本书有点难，自己读不了。 |
+| **too … for sb + to do** 对某人来说太……做不了 | *It's a bit too difficult for children to use.* | *This chair is too small for you to sit on.* — 这把椅子你坐太小了。 |
+| **not … enough** 不够…… | 本集没说，但这句话反过来就是它 | *The box is not big enough to hold a dinosaur.* — 盒子不够大，装不下恐龙。 |
+
+三条跟读要点：
+
+- **too** 后面接形容词或副词，**to** 后面接做不到的那件事：*too tired to run*（累得跑不动）、*too high to reach*（太高够不到）。
+- 做动作的不是句子主语时，中间插 **for sb**：*It's too cold for us to play outside.* — 太冷了，我们没法在外面玩。
+- **too ... to** 本身已经是否定，别再补一个 not；想说「够……能做」，换成 **形容词 + enough + to**：*big enough to hold a dinosaur*。
+
+家里能直接说的三句：
+
+- *You're too little to reach that shelf.* — 你还小，够不到那个架子。
+- *I'm too tired to run anymore.* — 我太累了，跑不动了。
+- *It's too hot for us to play outside today.* — 今天太热，我们没法在外面玩。
+
+### 同文件夹里的同一句式
+
+同一季里 **too ... to** 反复出现，可以连起来跟读。下表的集都已在文首 **相关** 行回头链到本节。
+
+| 集 | 那句 | 看点 |
+| --- | --- | --- |
+| [[Peppa.Pig.S01E06.The.Playgroup\|E06 The Playgroup]] | *Maybe George is too small to go to my playgroup?* | **比较 · Too small and big enough**，too 和 enough 正反对照最全 |
+| [[Peppa.Pig.S01E14.My.Cousin.Chloe\|E14 My Cousin Chloe]] | *she finds you too little to play with* / *I'm too grown-up to jump in muddy puddles.* | **比较 · Older than and a bit** |
+| [[Peppa.Pig.S01E17.Picnic\|E17 Picnic]] | *Daddy is running too fast for the wasp to catch him.* | **too … for sb to do**，和本节第二句同型 |
+| [[Peppa.Pig.S01E21.Musical.Instruments\|E21 Musical Instruments]] | *The violin is too hard to play!* / *a bit too little to play the accordion* | **a bit too** 叠在 too ... to 前面 |
+| [[Peppa.Pig.S01E28.Windy.Castle\|E28 Windy Castle]] | *Granny and Grandpa are too far away to see you waving!* | 距离远到看不见 |
+| [[Peppa.Pig.S01E31.Secrets\|E31 Secrets]] | *a dinosaur is too big to fit in the box.* | 和本集「装不下」是一对镜像 |
+| [[Peppa.Pig.S01E33.Piggy.in.the.Middle\|E33 Piggy in the Middle]] | *George is too little to play "Piggy in the middle".* | 年龄太小玩不了 |
+| [[Peppa.Pig.S01E37.Lunch\|E37 Lunch]] | *Are you too full to eat any more?* | 用在**问句**里 |
+| [[Peppa.Pig.S01E44.The.Playground\|E44 The Playground]] | *you're too big to go down the slide!* | 太大反而玩不了 |
+| [[Peppa.Pig.S01E48.At.the.Beach\|E48 At the Beach]] | *George is too little to catch the ball.* | 能力不够 |
 
 ## 亲子讲解 · parcel、frighten
 

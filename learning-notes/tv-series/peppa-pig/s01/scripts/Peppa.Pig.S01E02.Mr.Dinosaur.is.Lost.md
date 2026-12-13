@@ -185,7 +185,6 @@ Dinedine Sawsaw.
 
 | Word | IPA (GA) | 简中 | 本集里的话 | 示例句 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | *Mr. Dinosaur* | *George loves his dinosaur.* — 乔治喜欢他的恐龙。 | 亲子 |
 | **scare** | /skɛr/ | 吓 | *scare Peppa* | *Don't scare your sister.* — 别吓姐姐。 | 亲子 |
 | **scary** | /ˈskɛri/ | 吓人的 | *Too scary* | *That is too scary.* — 那太吓人了。 | 亲子 |
 | **supper** | /ˈsʌpər/ | 晚饭 | *at suppertime* | *Supper is ready.* — 晚饭好了。 | 亲子 |

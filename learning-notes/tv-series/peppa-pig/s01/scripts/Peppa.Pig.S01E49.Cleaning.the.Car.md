@@ -174,7 +174,6 @@ Naughty, messy Mummy.
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
 | **polishing** | /ˈpɑlɪʃɪŋ/ | 擦亮；上光 | 低频 |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **puddle** | /ˈpədəl/ | 水坑；泥坑 | 低频、多义 |
 | **soapy** | /ˈsoʊpi/ | 多肥皂泡的 | 低频 |
 

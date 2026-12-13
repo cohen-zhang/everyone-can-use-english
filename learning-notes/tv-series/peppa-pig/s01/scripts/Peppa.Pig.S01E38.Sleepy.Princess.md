@@ -172,7 +172,6 @@ And our Little prince and princess enjoyed it, too!
 
 | Word | IPA (GA) | 简中义项 | 标签 |
 | --- | --- | --- | --- |
-| **dinosaur** | /ˈdaɪnəˌsɔr/ | 恐龙 | 低频 |
 | **sleepy** | /sˈlipi/ | 困的 | 低频 |
 | **castle** | /ˈkæsəl/ | 城堡。故事的城堡，另见 [[learning-notes/tv-series/peppa-pig/s01/scripts/Peppa.Pig.S01E28.Windy.Castle\|S01E28 · 风息堡]] | 本季已见 |
 | **princess** | /ˈprɪnsɛs/ | 公主。Frozen 里的 Anna、加冕前的 Elsa | 亲子 |

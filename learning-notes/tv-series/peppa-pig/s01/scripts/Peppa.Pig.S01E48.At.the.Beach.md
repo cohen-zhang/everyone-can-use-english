@@ -2,6 +2,7 @@
 
 **相关：** [[learning-notes/parenting-english/communication-patterns/parenting-question-bank-by-category|亲子问句分类清单 · 时态框架]]。下面 **亲子问句**、**时态**、**位置介词**、**亲子讲解** 是这一集的跟读版。  
 **相关：** 讲解套式见 [[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e01-getting-up-notes|Jeff E01 · 讲解用语]]、[[learning-notes/tv-series/a-day-in-the-life-of-jeff/episode-notes/jeff-e02-cleaning-up-notes|Jeff E02 · 讲解用语]]。
+**相关：** 本集 *too little to catch the ball* 是 **too ... to**，同一句式的汇总与十集对照见 [[Peppa.Pig.S01E51.Daddys.Movie.Camera|S51 · too ... to]]。
 **相关：** *in the water* / *in the sea* 见 [[learning-notes/parenting-english/shanghai-english-textbook/units/grade-4-v1/u02-where-do-animals-live|四上 U2 · 动物住在哪里]]。
 
 ### Cold open · Intro（片头自我介绍）
