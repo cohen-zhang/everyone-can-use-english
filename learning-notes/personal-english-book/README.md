@@ -25,6 +25,13 @@ cssclasses:
 
 ---
 
+## daily — 每日播客（Daily English Talk）
+
+- [[learning-notes/personal-english-book/daily/DailyEnglishTalk/README|Daily English Talk 播客精学索引]] — YouTube 慢速美式日常对话专栏（含每期总结、语法、亲子迁移与 3 种闪卡）
+- [[learning-notes/personal-english-book/daily/DailyEnglishTalk/ep01-my-daily-routine-los-angeles|EP01 · 从早到晚的日常作息（Los Angeles）]] — 一般现在时、10 个作息核心表达、亲子日常与完整字幕
+
+---
+
 ## 1分钟练习（one-minute-drill）
 
 短叙事跟读（约 1 分钟），目录：`personal-english-book/one-minute-drill/`（MkDocs 侧栏：**one-minute-drill · 1分钟练习**）。
@@ -199,6 +206,7 @@ cssclasses:
 - **词根词缀 ↔ 计科 AI ↔ 金融词表 ↔ 1000h：** [[learning-notes/personal-english-book/vocab-story/2026.07.28 词根词缀|词根词缀]] ↔ [[learning-notes/personal-english-book/vocab-story/2026.03.18 计算机专业AI|计算机专业 AI]] ↔ [[learning-notes/personal-english-book/work/金融和商务💰_20260514_2037.md|金融和商务词表]] ↔ [1000h · 6.4 常见词根词缀](https://1000h.org/sounds-of-american-english/6.4-parts-of-words.html) · [6.1 有效记忆](https://1000h.org/sounds-of-american-english/6.1-effectiveness.html)。
 - **Psychology Health ↔ 情绪成人版 ↔ 快乐激素：** [[learning-notes/personal-english-book/vocab-story/2026.07.28 Psychology Health|Psychology & Health]] ↔ [[learning-notes/personal-english-book/life/emotions-adult-edition.md|情绪 — 成人版]] ↔ [[learning-notes/personal-english-book/mind-body-brain-health/brain-happy-hormones.md|大脑快乐激素]]。
 - **一天重置 ↔ 专注 ↔ 工作日 ↔ 自我对话：** [[learning-notes/personal-english-book/life/how-to-fix-your-entire-life-in-1-day|一天重置人生]] ↔ [[learning-notes/personal-english-book/life/focus-notes|专注/注意力]] ↔ [[learning-notes/personal-english-book/one-minute-drill/a-weekday|工作日的一天]] ↔ [[learning-notes/personal-english-book/parenting-self-talk-phrases|家长自说自话]]（身份透镜 / 每日杠杆 / *I am the type of person who...*）。
+- **Daily English Talk 播客 ↔ 工作日 ↔ 亲子作息与时间：** [[learning-notes/personal-english-book/daily/DailyEnglishTalk/ep01-my-daily-routine-los-angeles|Daily English Talk EP01]] ↔ [[learning-notes/personal-english-book/one-minute-drill/a-weekday|工作日的一天]] ↔ [[learning-notes/parenting-english/daily-life/parenting-family-rules-routine-daily-phrases|家庭守则与作息]] ↔ [[learning-notes/parenting-english/daily-life/parenting-time-expressions-daily-phrases|时间表达汇总]] ↔ [[learning-notes/parenting-english/daily-life/parenting-phone-daily-phrases|手机使用日常]]。
 
 ---
 

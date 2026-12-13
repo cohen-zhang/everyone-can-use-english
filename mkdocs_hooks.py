@@ -934,6 +934,8 @@ _NAV_FOLDER_DISPLAY = {
     "notes": "场景句",
     "transcript": "英中字幕",
     "one-minute-drill": "1分钟练习",
+    "daily": "每日播客",
+    "DailyEnglishTalk": "Daily English Talk",
     "study": "学习",
     "life": "生活",
     "work": "工作",

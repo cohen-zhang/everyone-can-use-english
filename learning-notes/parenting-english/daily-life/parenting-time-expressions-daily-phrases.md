@@ -33,6 +33,7 @@ aliases:
 - *What time is it?* 动画例 → [[learning-notes/tv-series/peppa-pig/s01/scripts/Peppa.Pig.S01E43.My.Birthday.Party|Peppa S01E43]]
 - *Just for a little while*（一会儿）→ [[learning-notes/tv-series/peppa-pig/s01/scripts/Peppa.Pig.S01E04.Best.Friend|Peppa S01E04 Best Friend]]
 - 起床／睡前儿歌 → [[learning-notes/english-song/celine-kids/children-song/AreYouSleeping|Are You Sleeping?]] · [[learning-notes/english-song/celine-kids/children-song/TwinkleTwinkleLittleStar|Twinkle]]
+- Daily English Talk 播客作息（`at / by / around / on weekdays` 实战） → [[learning-notes/personal-english-book/daily/DailyEnglishTalk/ep01-my-daily-routine-los-angeles|Daily English Talk EP01]]
 
 ---
 
